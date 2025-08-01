@@ -1,0 +1,6 @@
+
+{
+  "rewrites": [
+    { "source": "/api/chat", "destination": "https://your-railway-app-name.up.railway.app/chat" }
+  ]
+}

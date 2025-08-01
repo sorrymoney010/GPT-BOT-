@@ -1,0 +1,36 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>MAYOAIAGENT Chat</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #0a0a0a; color: white; padding: 2rem; }
+        input, button { padding: 0.5rem; margin: 0.5rem 0; }
+        #response { margin-top: 1rem; padding: 1rem; background: #1e1e1e; border-radius: 8px; white-space: pre-wrap; }
+    </style>
+</head>
+<body>
+    <h1>Chat with MAYOAIAGENT</h1>
+    <input type="text" id="userId" placeholder="Your User ID"><br>
+    <textarea id="message" placeholder="Type your message..." rows="5" cols="50"></textarea><br>
+    <button onclick="sendMessage()">Send</button>
+    <div id="response"></div>
+
+    <script>
+        async function sendMessage() {
+            const userId = document.getElementById('userId').value;
+            const message = document.getElementById('message').value;
+
+            const res = await fetch('/api/chat', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ user_id: userId, message })
+            });
+
+            const data = await res.json();
+            document.getElementById('response').innerText = data.response || "No response.";
+        }
+    </script>
+</body>
+</html>
